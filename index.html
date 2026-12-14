@@ -11,37 +11,66 @@
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #faf9f6;
-      color: #111827;
+      background-color: #09090b;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(16, 185, 129, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(245, 158, 11, 0.12), transparent);
+      color: #f8fafc;
     }
     .soft-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .soft-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px -15px rgba(17, 24, 39, 0.12);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -12px rgba(16, 185, 129, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
     }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.1) translate3d(-2%, -2%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .ken-burns {
+      animation: kenBurns 12s ease-in-out infinite;
+    }
+    .ken-burns.paused {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeGlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeGlide 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-[#faf9f6]/90 backdrop-blur-md border-b border-stone-200/80">
+  <header class="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2 font-extrabold tracking-tight text-stone-900 text-lg">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-white text-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 shadow-[0_0_12px_rgba(245,158,11,0.7)]"></span>
         <span>adframe.studio</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
-        <a href="#demos" class="hover:text-stone-950 transition-colors">Cinematic &amp; Static</a>
-        <a href="#pricing" class="hover:text-stone-950 transition-colors">Pricing</a>
-        <a href="#reviews" class="hover:text-stone-950 transition-colors">Reviews</a>
-        <a href="#compare" class="hover:text-stone-950 transition-colors">Compare</a>
-        <a href="#faq" class="hover:text-stone-950 transition-colors">FAQ</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#demos" class="hover:text-amber-300 transition-colors">Cinematic &amp; Static</a>
+        <a href="#pricing" class="hover:text-amber-300 transition-colors">Pricing</a>
+        <a href="#reviews" class="hover:text-amber-300 transition-colors">Reviews</a>
+        <a href="#compare" class="hover:text-amber-300 transition-colors">Compare</a>
+        <a href="#faq" class="hover:text-amber-300 transition-colors">FAQ</a>
       </nav>
       <button type="button" data-open-voice="48-Hour UGC + Static Sprint ($399)"
-        class="px-4 py-2 rounded-full bg-stone-900 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors whitespace-nowrap">
-        Talk to Booking Assistant
+        class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 hover:brightness-110 text-zinc-950 font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-amber-500/10">
+        Book 48h Sprint
       </button>
     </div>
   </header>
@@ -51,106 +80,115 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Freelance Performance Creative · US, UK, EU &amp; Dubai Brands
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-semibold text-amber-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Accepting 3 Sprint Slots This Week · US, UK, EU &amp; Dubai Brands
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-900 leading-[1.08] mb-5">
-            Scroll-stopping <span class="text-emerald-700">UGC videos</span> &amp; <span class="text-emerald-700">static ads</span> built to convert.
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06] mb-5">
+            Scroll-stopping <span class="bg-gradient-to-r from-amber-300 via-amber-200 to-emerald-300 bg-clip-text text-transparent">cinematic UGC</span> &amp; <span class="text-emerald-400">static ads</span> built to convert.
           </h1>
-          <p class="text-lg text-stone-600 leading-relaxed mb-8 max-w-2xl">
-            Test winning 9:16 AI UGC video hooks and 1:1 static ad creatives fast—without locking into a $4,000/month agency retainer. Review transparent pricing below, then launch or talk to our Booking Assistant.
+          <p class="text-lg text-zinc-300 leading-relaxed mb-8 max-w-2xl">
+            Test winning 9:16 AI UGC video hooks and 1:1 static ad creatives in 48 hours—without locking into a $4,000/month agency retainer. Preview our live motion reel, compare results, and launch your first sprint.
           </p>
           <div class="flex flex-wrap items-center gap-3.5">
             <button type="button" data-open-voice="48-Hour UGC + Static Sprint ($399)"
-              class="px-6 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-base shadow-sm transition-colors">
-              Talk to Booking Assistant / Book Sprint
+              class="px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 hover:brightness-110 text-zinc-950 font-extrabold text-base shadow-lg shadow-emerald-500/20 transition-all">
+              Try $399 48h Sprint / Voice Assistant
             </button>
-            <a href="#pricing"
-              class="px-6 py-3.5 rounded-full bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 font-semibold text-base transition-colors">
-              See Pricing First
+            <a href="#demos"
+              class="px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base transition-colors">
+              Explore Motion &amp; Static Reel
             </a>
           </div>
-          <p class="text-xs text-stone-500 mt-4">
-            Transparent pricing is listed below—review packages first, then speak with our AI Booking Assistant to lock your slot.
+          <p class="text-xs text-zinc-400 mt-4">
+            Zero retainer lock-in · 48-hour delivery · Full paid-social usage rights
           </p>
         </div>
 
-        <!-- Creator Trust Card (UGcreate-inspired) -->
+        <!-- Interactive 9:16 Cinematic Motion Player + Creator Card -->
         <div class="lg:col-span-5">
-          <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-7 shadow-sm">
-            <div class="flex items-center gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 font-extrabold text-xl flex items-center justify-center">
-                AK
+          <div class="bg-white/[0.04] backdrop-blur-xl rounded-3xl border border-white/10 p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-emerald-400 text-zinc-950 font-extrabold text-base flex items-center justify-center">
+                  PK
+                </div>
+                <div>
+                  <h2 class="font-bold text-white text-sm">Priyanka Kamble · adframe.studio</h2>
+                  <p class="text-[11px] font-medium text-zinc-400">Cinematic 9:16 Video · Static Ads · Hooks</p>
+                </div>
               </div>
-              <div>
-                <h2 class="font-bold text-stone-900 text-lg">Priyanka (Ari) · Freelance Strategist</h2>
-                <p class="text-xs font-medium text-stone-500">UGC Video Ads · Static Creatives · Ad Hooks</p>
+              <button type="button" id="hero-play-btn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-amber-300 border border-white/10">
+                Pause Reel
+              </button>
+            </div>
+
+            <!-- Live Moveable 9:16 Motion Preview -->
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-[16/10] bg-zinc-900 mb-4 group">
+              <img id="hero-reel-img" src="" alt="Cinematic Ad Preview" class="w-full h-full object-cover ken-burns" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-zinc-950/80 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Live Motion Preview</span>
+              </div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <p id="hero-hook-caption" class="text-sm font-extrabold text-white drop-shadow">“Stop scrolling—your skincare routine is missing this 10-second step.”</p>
+                <div class="w-full h-1 bg-white/20 rounded-full mt-2 overflow-hidden">
+                  <div id="hero-progress" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 w-1/3 transition-all duration-500"></div>
+                </div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-3 text-center py-4 border-y border-stone-100 mb-5">
-              <div>
-                <p class="text-xl font-extrabold text-stone-900">48h</p>
-                <p class="text-[11px] text-stone-500 font-medium">First Batch</p>
-              </div>
-              <div>
-                <p class="text-xl font-extrabold text-stone-900">1:1 &amp; 9:16</p>
-                <p class="text-[11px] text-stone-500 font-medium">All Placements</p>
-              </div>
-              <div>
-                <p class="text-xl font-extrabold text-stone-900">Zero</p>
-                <p class="text-[11px] text-stone-500 font-medium">Retainer Lock-In</p>
-              </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <button type="button" data-hero-hook="0" class="hero-hook-btn px-2.5 py-1 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-bold">Hook 01 · Problem</button>
+              <button type="button" data-hero-hook="1" class="hero-hook-btn px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 hover:bg-white/20 text-[11px] font-semibold">Hook 02 · Cinematic</button>
+              <button type="button" data-hero-hook="2" class="hero-hook-btn px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 hover:bg-white/20 text-[11px] font-semibold">Hook 03 · Offer</button>
             </div>
-            <div class="space-y-2.5 text-sm text-stone-700">
-              <p>• <strong>UGC Video Creation:</strong> 15–45s vertical ads with hook variations.</p>
-              <p>• <strong>Static Ad Images:</strong> Comparison, benefit-callout, and lifestyle cards.</p>
-              <p>• <strong>Direct Freelance Billing:</strong> Fast local bank transfer (USD, GBP, EUR, AED).</p>
+
+            <div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-white/10">
+              <div>
+                <p class="text-lg font-extrabold text-white">48h</p>
+                <p class="text-[11px] text-zinc-400">First Batch</p>
+              </div>
+              <div>
+                <p class="text-lg font-extrabold text-amber-300">$199+</p>
+                <p class="text-[11px] text-zinc-400">Zero Lock-In</p>
+              </div>
+              <div>
+                <p class="text-lg font-extrabold text-emerald-400">1:1 &amp; 9:16</p>
+                <p class="text-[11px] text-zinc-400">All Placements</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3-Column 9:16 & 1:1 Concept Demos -->
-    <section id="demos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-stone-200/80">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+    <!-- Moveable & Interactive Creative Showcase -->
+    <section id="demos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1.5">Cinematic Video &amp; Static Showcase</p>
-          <h2 class="text-3xl font-extrabold text-stone-900 tracking-tight">Cinematic 9:16 Video &amp; 1:1 Static Ad Formats</h2>
-          <p class="text-sm text-stone-600 mt-1.5">Scroll-stopping cinematic motion hooks, crisp product lighting, and high-contrast static comparison cards.</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-1.5">Interactive Motion &amp; Static Gallery</p>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">Moveable 9:16 Video Reels &amp; 1:1 Static Ads</h2>
+          <p class="text-sm text-zinc-400 mt-1.5">Drag, hover for 3D tilt, or click any creative to inspect the hook, angle, and motion preview.</p>
         </div>
-        <div class="flex flex-wrap gap-2" id="demo-filters">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white">All Formats</button>
-          <button type="button" data-filter="9:16" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">Cinematic 9:16 Video</button>
-          <button type="button" data-filter="1:1" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">1:1 Static Images</button>
+        <div class="flex flex-wrap items-center gap-2" id="demo-filters">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-zinc-950">All Formats</button>
+          <button type="button" data-filter="9:16" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-zinc-200 hover:bg-white/10">Cinematic 9:16 Video</button>
+          <button type="button" data-filter="1:1" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-zinc-200 hover:bg-white/10">1:1 Static Images</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div class="rounded-2xl bg-stone-900 text-white p-5 flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold mb-3">Cinematic 9:16 Video</span>
-            <h3 class="font-bold text-base mb-1">Studio-Lit UGC &amp; Hook Reels</h3>
-            <p class="text-xs text-stone-300 leading-relaxed">15–45s vertical ads with 3-second visual pattern interrupts, kinetic captions, and native sound design.</p>
+      <!-- Auto-Gliding & Draggable Reel Strip -->
+      <div class="relative mb-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-4">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Live Creative Reel (Hover to Pause · Click to Inspect)</span>
+          <div class="flex gap-2">
+            <button type="button" id="reel-prev" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white font-bold">←</button>
+            <button type="button" id="reel-next" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white font-bold">→</button>
           </div>
-          <p class="text-[11px] text-emerald-300 font-semibold mt-4">Included in $399 Sprint &amp; $999/mo</p>
         </div>
-        <div class="rounded-2xl bg-white border border-stone-200 p-5 flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold mb-3">1:1 &amp; 9:16 Static Ads</span>
-            <h3 class="font-bold text-base text-stone-900 mb-1">High-Contrast Static Images</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">Us-vs-Them tables, ingredient callouts, founder notes, and benefit-driven hero cards built for Meta feeds.</p>
-          </div>
-          <p class="text-[11px] text-emerald-700 font-semibold mt-4">Included in $199, $399 &amp; $999/mo</p>
-        </div>
-        <div class="rounded-2xl bg-white border border-stone-200 p-5 flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold mb-3">Cinematic Product Motion</span>
-            <h3 class="font-bold text-base text-stone-900 mb-1">Macro Texture &amp; Offer Cuts</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">Clean macro product shots, smooth speed-ramps, and direct-response CTA end-cards ready to launch in 48 hours.</p>
-          </div>
-          <p class="text-[11px] text-emerald-700 font-semibold mt-4">MP4 + PNG · Full Ad Usage Rights</p>
+        <div id="reel-scroller" class="overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing">
+          <div id="reel-track" class="marquee-track gap-4"></div>
         </div>
       </div>
 
@@ -629,18 +667,18 @@
       const grid = document.getElementById('demo-grid');
       const items = demos.filter(d => currentFilter === 'all' || d.format === currentFilter);
       grid.innerHTML = items.map(item => `
-        <article class="soft-card bg-white rounded-3xl border border-stone-200 overflow-hidden flex flex-col cursor-pointer" data-demo-id="${item.id}">
-          <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-stone-900 text-[11px] font-bold shadow-sm">${item.tag}</span>
+        <article class="soft-card tilt-card bg-white/[0.04] rounded-3xl border border-white/10 overflow-hidden flex flex-col cursor-pointer" data-demo-id="${item.id}">
+          <div class="relative aspect-[4/5] bg-zinc-900 overflow-hidden">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover ${item.format === '9:16' ? 'ken-burns' : ''}" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-zinc-950/85 border border-white/15 text-amber-300 text-[11px] font-bold shadow-sm">${item.tag}</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="font-bold text-stone-900 text-base mb-1.5">${item.title}</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">${item.hook}</p>
+              <h3 class="font-bold text-white text-base mb-1.5">${item.title}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">${item.hook}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-              <span>Inspect Concept</span>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-emerald-400">
+              <span>Inspect Motion &amp; Hook</span>
               <span>View →</span>
             </div>
           </div>
@@ -649,7 +687,78 @@
 
       grid.querySelectorAll('article[data-demo-id]').forEach(el => {
         el.addEventListener('click', () => openDemo(el.dataset.demoId));
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * -10;
+          el.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-6px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
       });
+    }
+
+    function initInteractiveMotion() {
+      // Populate Hero Motion Player
+      const heroHooks = [
+        { img: demos[1]?.image || demos[0].image, cap: '“Stop scrolling—your skincare routine is missing this 10-second step.”', pct: '33%' },
+        { img: demos[2]?.image || demos[0].image, cap: '“Why 4,200+ DTC buyers switched from $80 serums to this 48h formula.”', pct: '66%' },
+        { img: demos[0].image, cap: '“Test 10 statics + 3 UGC hooks in 48 hours—zero agency retainer.”', pct: '100%' }
+      ];
+      const heroImg = document.getElementById('hero-reel-img');
+      const heroCap = document.getElementById('hero-hook-caption');
+      const heroProg = document.getElementById('hero-progress');
+      if (heroImg && demos.length) heroImg.src = heroHooks[0].img;
+
+      document.querySelectorAll('.hero-hook-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.heroHook) || 0;
+          const h = heroHooks[idx] || heroHooks[0];
+          heroImg.src = h.img;
+          heroCap.textContent = h.cap;
+          heroProg.style.width = h.pct;
+          document.querySelectorAll('.hero-hook-btn').forEach(b => {
+            b.className = 'hero-hook-btn px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 hover:bg-white/20 text-[11px] font-semibold';
+          });
+          btn.className = 'hero-hook-btn px-2.5 py-1 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-bold';
+        });
+      });
+
+      const playBtn = document.getElementById('hero-play-btn');
+      if (playBtn && heroImg) {
+        playBtn.addEventListener('click', () => {
+          const paused = heroImg.classList.toggle('paused');
+          playBtn.textContent = paused ? 'Play Reel' : 'Pause Reel';
+        });
+      }
+
+      // Populate Moveable Marquee Reel
+      const track = document.getElementById('reel-track');
+      if (track && demos.length) {
+        const reelItems = [...demos, ...demos, ...demos, ...demos];
+        track.innerHTML = reelItems.map(item => `
+          <div class="w-52 shrink-0 rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 cursor-pointer hover:border-amber-400/60 transition-colors" data-reel-id="${item.id}">
+            <div class="relative aspect-[9/12] overflow-hidden">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover ken-burns" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-zinc-950/80 text-[10px] font-bold text-emerald-300">${item.format}</span>
+              <p class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white leading-snug">${item.title}</p>
+            </div>
+          </div>
+        `).join('');
+        track.querySelectorAll('[data-reel-id]').forEach(card => {
+          card.addEventListener('click', () => openDemo(card.dataset.reelId));
+        });
+      }
+
+      const scroller = document.getElementById('reel-scroller');
+      const prevBtn = document.getElementById('reel-prev');
+      const nextBtn = document.getElementById('reel-next');
+      if (scroller && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -240, behavior: 'smooth' }));
+        nextBtn.addEventListener('click', () => scroller.scrollBy({ left: 240, behavior: 'smooth' }));
+      }
     }
 
     function openDemo(id) {
@@ -869,6 +978,7 @@
     });
 
     renderDemos();
+    initInteractiveMotion();
   </script>
 </body>
 </html>
